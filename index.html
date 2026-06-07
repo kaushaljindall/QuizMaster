@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizMaster — Test Your Knowledge</title>
+  <meta name="description" content="Upload a questions.txt file and test your knowledge with an interactive quiz experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── UPLOAD SCREEN ── -->
+  <div id="screen-upload" class="screen active">
+    <div class="upload-card">
+      <div class="logo-mark">
+        <span class="logo-q">Q</span>
+      </div>
+      <h1>QuizMaster</h1>
+      <p class="subtitle">Drop your <code>questions.txt</code> to begin</p>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="drop-label">Drag & drop your file here</p>
+        <p class="drop-sub">or</p>
+        <label class="btn-upload" for="fileInput">Browse File</label>
+        <input type="file" id="fileInput" accept=".txt" hidden />
+      </div>
+
+      <div class="format-hint">
+        <strong>File Format:</strong>
+        <pre>
+Q: What is the capital of France?
+A) Berlin
+B) Madrid
+C) Paris
+D) Rome
+Answer: C
+
+Q: Next question...
+        </pre>
+      </div>
+
+      <div id="uploadError" class="error-msg hidden"></div>
+    </div>
+  </div>
+
+  <!-- ── QUIZ SCREEN ── -->
+  <div id="screen-quiz" class="screen">
+    <header class="quiz-header">
+      <div class="quiz-brand">
+        <span class="logo-q small">Q</span>
+        <span>QuizMaster</span>
+      </div>
+      <div class="quiz-meta">
+        <span id="questionCounter">1 / 10</span>
+        <button class="btn-ghost" id="btnRestart">↩ Restart</button>
+      </div>
+    </header>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <main class="quiz-main">
+      <div class="question-card" id="questionCard">
+        <div class="question-number" id="qNumber">Question 1</div>
+        <h2 class="question-text" id="questionText">Loading...</h2>
+
+        <ul class="options-list" id="optionsList">
+          <!-- Options injected via JS -->
+        </ul>
+
+        <div class="feedback-bar hidden" id="feedbackBar">
+          <span id="feedbackIcon"></span>
+          <span id="feedbackText"></span>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn-primary" id="btnNext" disabled>Next →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── RESULT SCREEN ── -->
+  <div id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-ring" id="resultRing">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-text">
+          <span class="ring-score" id="ringScore">0</span>
+          <span class="ring-total" id="ringTotal">/10</span>
+        </div>
+      </div>
+
+      <h2 class="result-title" id="resultTitle">Quiz Complete!</h2>
+      <p class="result-msg" id="resultMsg"></p>
+
+      <div class="result-stats">
+        <div class="stat correct">
+          <span class="stat-val" id="statCorrect">0</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat wrong">
+          <span class="stat-val" id="statWrong">0</span>
+          <span class="stat-label">Wrong</span>
+        </div>
+        <div class="stat pct">
+          <span class="stat-val" id="statPct">0%</span>
+          <span class="stat-label">Score</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btnRetake">Retake Quiz</button>
+        <button class="btn-ghost" id="btnNewFile">New File</button>
+      </div>
+
+      <div class="review-section">
+        <h3>Review Answers</h3>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
